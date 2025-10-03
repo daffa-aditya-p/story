@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bujang Katak | Folklore from Bangka Belitung</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #d4af37;
+            --text: #e5e5e5;
+            --text-dark: #a0a0a0;
+            --bg: #0a0a0a;
+            --bg-light: #151515;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        body.light-mode {
+            --primary: #ffffff;
+            --secondary: #f8f8f8;
+            --accent: #b8950f;
+            --text: #1a1a1a;
+            --text-dark: #666666;
+            --bg: #ffffff;
+            --bg-light: #fafafa;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(184, 149, 15, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--bg) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .accent-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            margin: 1rem 0;
+        }
+        
+        .card {
+            background: var(--bg-light);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .audio-player {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--bg-light) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, #c9a227 100%);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+        }
+        
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #f4d03f);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+        
+        .lang-toggle {
+            display: inline-flex;
+            background: var(--secondary);
+            border-radius: 50px;
+            padding: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .lang-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        .vocab-card {
+            background: var(--bg-light);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .vocab-card:hover {
+            border-color: var(--accent);
+            transform: translateX(8px);
+            background: var(--secondary);
+        }
+        
+        .theme-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--accent);
+            transform: rotate(180deg);
+        }
+        
+        .section-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: rgba(212, 175, 55, 0.1);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .section-number {
+                font-size: 3rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .audio-player {
+                padding: 1.5rem;
+            }
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #f4d03f);
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+        
+        .footer-link {
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Navbar -->
+    <nav class="navbar fixed w-full top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-dove text-2xl" style="color: var(--accent);"></i>
+                    <span class="text-xl font-semibold tracking-tight">Bujang Katak</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#story" class="footer-link text-sm font-medium">Story</a>
+                    <a href="#translation" class="footer-link text-sm font-medium">Translation</a>
+                    <a href="#moral" class="footer-link text-sm font-medium">Moral</a>
+                    <a href="#vocabulary" class="footer-link text-sm font-medium">Vocabulary</a>
+                </div>
+                
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 py-20 text-center fade-in">
+            <div class="mb-6">
+                <span class="text-sm tracking-widest uppercase" style="color: var(--accent);">Folklore from Bangka Belitung</span>
+            </div>
+            <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
+                Bujang<br>
+                <span style="color: var(--accent);">Katak</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8" style="color: var(--text-dark);">This story tells about a poor old woman who prayed for a son, even if he looked like a frog. Her son, Bujang Katak, was born with a frog-like appearance but grew up kind and strong. Despite rejection from many, he eventually transformed into a handsome man, married the king’s youngest daughter, and was chosen as the new king.
+</p>
+            <div class="accent-line mx-auto"></div>
+            <div class="mt-12 flex items-center justify-center space-x-6">
+                <div class="text-center">
+                    <p class="text-sm uppercase tracking-wider mb-1" style="color: var(--text-dark);">Student</p>
+                    <p class="font-semibold">Daffa Aditya Pratama</p>
+                </div>
+                <div class="h-12 w-px" style="background: var(--accent);"></div>
+                <div class="text-center">
+                    <p class="text-sm uppercase tracking-wider mb-1" style="color: var(--text-dark);">Class</p>
+                    <p class="font-semibold">X-SIJA 1 / 11</p>
+                </div>
+            </div>
+            <div class="mt-16">
+                <a href="#story" class="inline-block">
+                    <i class="fas fa-chevron-down text-2xl animate-bounce" style="color: var(--accent);"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Story Section -->
+    <section id="story" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="fade-in relative">
+                <span class="section-number">01</span>
+                <div class="content-wrapper">
+                    <h2 class="text-5xl font-bold mb-4">Bujang Katak</h2>
+                    <div class="accent-line"></div>
+                    <p class="text-lg mb-12" style="color: var(--text-dark);">Folklore from Southeast Sulawesi</p>
+                    
+                    <div class="card mb-8">
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        There was an old woman. She lived alone in her hut. She was a poor farmer. She was getting older and getting weaker. She did not have a husband, but she prayed to God to give her a son. She hoped her son could help her work in the rice field.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        “God, please give me a son. I really want to have a son although he looks like a frog,” prayed the old woman.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        God answered her prayer. She was pregnant. Later the baby was born. Surprisingly, the baby looked like a frog. His head and his skin were like a frog’s head and skin. At first, the old woman was sad. However, later on she was grateful to God. She raised her son with great love. The baby grew as a kind man. He was very strong and obedient to his mother. People called him <b>Bujang Katak</b>. <i>Bujang</i> means a young man and <i>Katak</i> means a frog.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Later, Bujang Katak became an adult. He wanted to get married. However, he did not want to marry the girl in his village. He wanted to marry one of the king’s seven daughters! He told his plan to his mother. She was sad. She knew that the king would reject his marriage proposal. But she did not want to see her son sad. And later they arrived at the palace. Bujang Katak told the king about the marriage proposal.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        “I really appreciate your courage, young man. But I cannot make any decision. I will ask my seven daughters to give their opinions and decisions,” said the king.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        One by one all the seven daughters talked. The first daughter didn’t say good things about Bujang Katak. She insulted him.  
+        “You are so ugly. No wonder people call you Bujang Katak. You really look like a frog. I don’t want to have a husband who looks like a frog,” said the first daughter.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        The second daughter also said bad things to him.  
+        “You are very poor. I don’t want to have a poor husband.”  
+        So the other daughters also talked bad things about him.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Finally, the youngest daughter had her turn to talk. She was the most beautiful and kindest daughter. She didn’t say bad things about him. She accepted Bujang Katak’s marriage proposal!  
+        “I will marry him, Father,” said the youngest daughter to the king.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Everybody was surprised. All the elder sisters were laughing at her. The king was shocked! He never thought that one of his daughters would marry Bujang Katak. He wanted to cancel the marriage. So he asked Bujang Katak to do something very difficult.  
+        “I will let you marry my daughter, but you have to build a golden bridge from your house to this palace,” said the king.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Bujang Katak and his mother went home. His mother was very sad and confused.  
+        “How can you build a golden bridge, Son?” she asked Bujang Katak.  
+        “Don’t worry, Mother. I will pray to God to help me,” said Bujang Katak.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Then Bujang Katak prayed days and nights. One night, amazing things happened. His frog’s skin removed from his body. His head also changed. He became a very handsome man. His mother burned the removed skin. Amazingly, the skin changed into gold. They had a lot of gold. Slowly they built a bridge using the gold.
+    </p>
+    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+        Finally, the bridge was built from their house to the king’s palace. The youngest daughter was very happy. Her husband was very handsome and also very rich. He had a lot of gold. All her sisters were jealous. They were even more jealous when the king asked Bujang Katak to be the new king.
+    </p>
+</div>
+                </div>
+            </div>
+            
+            <!-- Audio Player -->
+            <div class="fade-in">
+                <div class="audio-player">
+                    <div class="flex items-center space-x-6">
+                        <button class="play-btn" id="playBtn">
+                            <i class="fas fa-play text-white text-2xl" id="playIcon"></i>
+                        </button>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-medium">Story Narration</span>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-sm" style="color: var(--text-dark);" id="currentTime">0:00</span>
+                                    <span class="text-sm" style="color: var(--text-dark);">/</span>
+                                    <span class="text-sm" style="color: var(--text-dark);" id="duration">0:00</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <audio id="audioPlayer" preload="metadata">
+                                <source src="sound.mp3" type="audio/mpeg">
+                            </audio>
+                        </div>
+                        <button class="text-2xl" style="color: var(--text-dark);" id="volumeBtn">
+                            <i class="fas fa-volume-up" id="volumeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Translation Section -->
+    <section id="translation" class="py-24 px-6" style="background: var(--bg-light);">
+        <div class="max-w-4xl mx-auto">
+            <div class="fade-in relative">
+                <span class="section-number">02</span>
+                <div class="content-wrapper">
+                    <h2 class="text-5xl font-bold mb-4">Terjemahan</h2>
+                    <div class="accent-line"></div>
+                    <p class="text-lg mb-12" style="color: var(--text-dark);">Indonesian Translation</p>
+                    
+                    <div class="card">
+    <h3 class="text-2xl font-bold mb-2">Kisah Bujang Katak</h3>
+    <p class="text-sm mb-6" style="color: var(--accent);">Cerita yang berasal dari Bangka Belitung</p>
+
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Dahulu ada seorang nenek tua. Ia hidup sendirian di gubuknya. Ia adalah seorang petani miskin. Usianya semakin tua dan tubuhnya semakin lemah. Ia tidak mempunyai suami, namun ia berdoa kepada Tuhan agar diberi seorang anak laki-laki. Ia berharap anak itu bisa membantunya bekerja di sawah.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        “Tuhan, tolong berikan aku seorang anak laki-laki. Aku benar-benar ingin memiliki anak laki-laki meskipun ia terlihat seperti seekor katak,” doa nenek itu.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Tuhan mengabulkan doanya. Ia pun hamil. Beberapa waktu kemudian, bayinya lahir. Namun, betapa terkejutnya ia karena bayi itu terlihat seperti seekor katak. Kepala dan kulitnya benar-benar menyerupai katak. Awalnya, nenek itu sedih. Namun, kemudian ia bersyukur kepada Tuhan. Ia merawat anak itu dengan penuh kasih sayang. Bayi itu tumbuh menjadi anak yang baik hati, kuat, dan patuh pada ibunya. Orang-orang memanggilnya <b>Bujang Katak</b>. <i>Bujang</i> berarti seorang pemuda dan <i>Katak</i> berarti katak.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Ketika sudah dewasa, Bujang Katak ingin menikah. Namun, ia tidak mau menikahi gadis di desanya. Ia ingin menikahi salah satu dari tujuh putri raja! Ia pun menceritakan niatnya kepada sang ibu. Ibunya sedih, karena tahu raja pasti akan menolak lamaran itu. Namun ia tidak ingin melihat anaknya bersedih. Akhirnya, mereka pergi ke istana dan Bujang Katak menyampaikan lamarannya kepada raja.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        “Aku menghargai keberanianmu, anak muda. Tapi aku tidak bisa memutuskan sendiri. Aku akan meminta pendapat ketujuh putriku,” kata sang raja.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Satu per satu putri raja berbicara. Putri pertama menghina Bujang Katak.  
+        “Kamu sangat jelek. Tidak heran orang memanggilmu Bujang Katak. Wajahmu benar-benar seperti katak. Aku tidak mau punya suami seperti katak,” katanya.  
+        Putri kedua juga berkata buruk kepadanya. “Kamu sangat miskin. Aku tidak mau punya suami miskin.” Begitu pula dengan putri-putri yang lain, semuanya menolak dengan kata-kata yang menyakitkan.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Akhirnya, giliran putri bungsu yang berbicara. Ia adalah yang tercantik dan paling baik hati. Ia tidak menghina Bujang Katak. Ia justru menerima lamarannya.  
+        “Aku akan menikah dengannya, Ayah,” kata putri bungsu kepada raja.  
+        Semua orang terkejut. Kakak-kakaknya menertawakannya, sedangkan raja sangat kaget. Ia tidak pernah membayangkan ada putrinya yang mau menikah dengan Bujang Katak. Karena tidak rela, raja pun memberikan syarat yang sangat sulit.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        “Aku akan mengizinkanmu menikahi putriku, tapi kamu harus membangun sebuah jembatan emas dari rumahmu sampai ke istana ini,” kata raja.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Bujang Katak dan ibunya pulang. Sang ibu sangat sedih dan bingung.  
+        “Bagaimana kamu bisa membangun jembatan emas, Nak?” tanyanya.  
+        “Jangan khawatir, Ibu. Aku akan berdoa kepada Tuhan untuk membantuku,” jawab Bujang Katak.
+    </p>
+    <p class="text-lg leading-relaxed mb-4" style="color: var(--text-dark);">
+        Lalu Bujang Katak berdoa siang dan malam. Suatu malam, keajaiban terjadi. Kulit kataknya terlepas dari tubuhnya. Kepalanya pun berubah. Ia menjadi seorang pemuda yang sangat tampan. Ibunya membakar kulit yang terlepas itu. Ajaibnya, kulit itu berubah menjadi emas. Mereka mendapatkan banyak emas. Perlahan, mereka membangun jembatan dari emas tersebut.
+    </p>
+    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+        Akhirnya, jembatan emas berhasil dibangun dari rumah mereka menuju istana raja. Putri bungsu sangat bahagia. Suaminya tampan dan kaya raya. Ia memiliki banyak emas. Semua kakaknya iri kepadanya, apalagi ketika raja menunjuk Bujang Katak sebagai raja yang baru.
+    </p>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Moral Section -->
+    <section id="moral" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="fade-in relative">
+                <span class="section-number">03</span>
+                <div class="content-wrapper">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+                        <div>
+                            <h2 class="text-5xl font-bold mb-4">Moral Values</h2>
+                            <div class="accent-line"></div>
+                        </div>
+                        <div class="lang-toggle mt-6 md:mt-0">
+                            <button class="lang-btn active" data-lang="en">English</button>
+                            <button class="lang-btn" data-lang="id">Indonesia</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card" id="moralContent">
+                        <div class="moral-en">
+                            <div class="flex items-start space-x-4 mb-6">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(212, 175, 55, 0.2);">
+                                    <i class="fas fa-heart text-xl" style="color: var(--accent);"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Mother’s Love</h3>
+                                    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+                                        A mother’s love and prayers can bring miracles into her child’s life.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(212, 175, 55, 0.2);">
+                                    <i class="fas fa-lightbulb text-xl" style="color: var(--accent);"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Beyond Appearance</h3>
+                                    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+                                       Never judge someone by their looks, but by their heart and sincerity.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Patience and Faith</h3>
+                                    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+                                       Patience, prayer, and effort can turn the impossible into reality.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="moral-id hidden">
+                            <div class="flex items-start space-x-4 mb-6">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(212, 175, 55, 0.2);">
+                                    <i class="fas fa-heart text-xl" style="color: var(--accent);"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Kasih Ibu</h3>
+                                    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+                                        Kasih sayang dan doa seorang ibu bisa membawa keajaiban dalam hidup anaknya.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(212, 175, 55, 0.2);">
+                                    <i class="fas fa-lightbulb text-xl" style="color: var(--accent);"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Jangan Menilai dari Luar</h3>
+                                    <p class="text-lg leading-relaxed" style="color: var(--text-dark);">
+                                        Penampilan tidak menentukan nilai seseorang, tapi hati yang tuluslah yang berharga.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Vocabulary Section -->
+    <section id="vocabulary" class="py-24 px-6" style="background: var(--bg-light);">
+        <div class="max-w-5xl mx-auto">
+            <div class="fade-in relative">
+                <span class="section-number">04</span>
+                <div class="content-wrapper">
+                    <h2 class="text-5xl font-bold mb-4">Vocabulary</h2>
+                    <div class="accent-line"></div>
+                    <p class="text-lg mb-12" style="color: var(--text-dark);">10 Difficult Words & Translations</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Hut</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Gubuk</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Obedient</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Patuh</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Insulted</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Menghina</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Proposal</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Lamaran</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Appreciate</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Menghargai</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Surprised</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Terkejut</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Shocked</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Kaget</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Cancel</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Membatalkan</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Amazing</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Menakjubkan</p>
+    </div>
+    
+    <div class="vocab-card">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">Jealous</h3>
+            <i class="fas fa-language" style="color: var(--accent);"></i>
+        </div>
+        <p class="text-sm" style="color: var(--text-dark);">Iri</p>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t" style="border-color: rgba(212, 175, 55, 0.1);">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <i class="fas fa-dove text-xl" style="color: var(--accent);"></i>
+                        <span class="text-lg font-semibold">Bujang Katak</span>
+                    </div>
+                    <p class="text-sm" style="color: var(--text-dark);">Folklore from Bangka Belitung Project</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm mb-1" style="color: var(--text-dark);">Created by Daffa Aditya Pratama</p>
+                    <p class="text-sm" style="color: var(--text-dark);">Class X-SIJA 1 - Student Number 11</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t text-center" style="border-color: rgba(212, 175, 55, 0.1);">
+                <p class="text-sm" style="color: var(--text-dark);">&copy; 2025 All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Scroll Progress Indicator
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            scrollIndicator.style.width = scrollPercentage + '%';
+        });
+        
+        // Fade In Animation on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll();
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+        
+        // Audio Player
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const volumeIcon = document.getElementById('volumeIcon');
+        
+        let isPlaying = false;
+        let isMuted = false;
+        
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audioPlayer.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            } else {
+                audioPlayer.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        audioPlayer.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audioPlayer.duration);
+        });
+        
+        audioPlayer.addEventListener('timeupdate', () => {
+            const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progressFill.style.width = progress + '%';
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        });
+        
+        audioPlayer.addEventListener('ended', () => {
+            playIcon.classList.remove('fa-pause');
+            playIcon.classList.add('fa-play');
+            isPlaying = false;
+            progressFill.style.width = '0%';
+        });
+        
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const percentage = clickX / width;
+            audioPlayer.currentTime = percentage * audioPlayer.duration;
+        });
+        
+        volumeBtn.addEventListener('click', () => {
+            if (isMuted) {
+                audioPlayer.muted = false;
+                volumeIcon.classList.remove('fa-volume-mute');
+                volumeIcon.classList.add('fa-volume-up');
+            } else {
+                audioPlayer.muted = true;
+                volumeIcon.classList.remove('fa-volume-up');
+                volumeIcon.classList.add('fa-volume-mute');
+            }
+            isMuted = !isMuted;
+        });
+        
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // Language Toggle for Moral Section
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const moralEn = document.querySelector('.moral-en');
+        const moralId = document.querySelector('.moral-id');
+        
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const lang = btn.getAttribute('data-lang');
+                
+                if (lang === 'en') {
+                    moralEn.classList.remove('hidden');
+                    moralId.classList.add('hidden');
+                } else {
+                    moralEn.classList.add('hidden');
+                    moralId.classList.remove('hidden');
+                }
+            });
+        });
+        
+        // Navbar Background on Scroll
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
